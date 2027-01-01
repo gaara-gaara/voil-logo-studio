@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- The homepage uses TanStack Start, shared editorial design tokens in src/styles.css and reusable presentation components in src/components/caresse; keep these boundaries to make official asset replacement straightforward.
+- The interactive product scene is built on three.js with the `3d-game` skill. Before any rendering or performance change, read that skill when available; subtle rendering and performance problems require its checks.
+- Load the WebGL product scene lazily behind ClientOnly and render on demand; this preserves server-rendered editorial content and avoids an idle animation loop.
